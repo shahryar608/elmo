@@ -17,5 +17,5 @@ export async function renderOgPng(
 	{ width, height, fonts }: RasterizeOptions,
 ): Promise<Buffer<ArrayBuffer>> {
 	const { node, css } = await fromJsx(element);
-	return renderer.render(node, { width, height, format: "png", css, fonts });
-}
+	return renderer.render(node
+						   }
