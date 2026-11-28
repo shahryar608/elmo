@@ -255,7 +255,9 @@ async function callGeminiJson(apiKey: string, prompt: string): Promise<any> {
   }
 
   const data = await response.json()
-  const rawText = data?.candidates?.?.content?.parts?.?.text || '{}'
+    const c = Array.isArray(data?.candidates) ? data.candidates : null
+  const p = Array.isArray(c?.content?.parts) ? c.content.parts : null
+  const rawText = p?.text || '{}'
   return JSON.parse(rawText)
           }
         
