@@ -236,3 +236,117 @@ function GeoSpyPage() {
               </div>
             </div>
   
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-2xl font-bold">
+                  1-Click Citation Action Cards ({data.actionCards.length} Found)
+                </h2>
+                {!isUnlocked && (
+                  <span className="text-xs text-amber-400 font-medium">
+                    2 Free Preview | {Math.max(0, data.actionCards.length - 2)} Locked
+                  </span>
+                )}
+              </div>
+
+              <div className="space-y-4">
+                {data.actionCards.map((card, index) => {
+                  const locked = !isUnlocked && index >= 2
+                  const cardClass = locked
+                    ? 'bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 relative opacity-60 select-none'
+                    : 'bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 relative'
+                  return (
+                    <div key={card.id} className={cardClass}>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2.5 py-0.5 text-xs font-bold rounded bg-indigo-500/20 text-indigo-300">
+                            {card.sourceType}
+                          </span>
+                          <span className="text-xs text-slate-400">
+                            Citing: <strong className="text-slate-200">{card.competitorMentioned}</strong>
+                          </span>
+                        </div>
+                        {!locked && (
+                          <a
+                            href={card.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-xs font-semibold text-emerald-400 hover:underline"
+                          >
+                            Open Thread / Page
+                          </a>
+                        )}
+                      </div>
+
+                      <h3 className="font-semibold text-base text-white">
+                        {locked ? 'Locked High-Authority Competitor Citation Thread' : card.title}
+                      </h3>
+
+                      <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-slate-400">
+                            0% Spam-Risk Natural Reply (Ready to Paste):
+                          </span>
+                          {!locked && (
+                            <button
+                              onClick={() => copyText(card.suggestedReply, card.id)}
+                              className="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold"
+                            >
+                              {copiedId === card.id ? 'Copied' : '1-Click Copy'}
+                            </button>
+                          )}
+                        </div>
+                        <p className="text-sm text-slate-200">
+                          {locked
+                            ? 'Unlock all competitor threads, Reddit links, and AI-crafted replies with Lifetime Access.'
+                            : card.suggestedReply}
+                        </p>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+
+            {!isUnlocked && data.actionCards.length > 2 && (
+              <div className="bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-emerald-500/50 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+                <h3 className="text-2xl font-bold text-white">
+                  Unlock All {data.actionCards.length} Citation Links & Unlimited Scans
+                </h3>
+                <p className="text-slate-400 text-sm max-w-xl mx-auto">
+                  Get instant Lifetime Access ($39 one-time — no monthly subscription) to every competitor thread, directory link, and 1-click reply.
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <a
+                    href={GUMROAD_PRODUCT_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm"
+                  >
+                    Get Lifetime Deal ($39)
+                  </a>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      placeholder="Paste Gumroad License Key"
+                      value={licenseKey}
+                      onChange={(e) => setLicenseKey(e.target.value)}
+                      className="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white"
+                    />
+                    <button
+                      onClick={verifyGumroadLicense}
+                      disabled={verifyingKey}
+                      className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold"
+                    >
+                      {verifyingKey ? '...' : 'Unlock'}
+                    </button>
+                  </div>
+                </div>
+                {keyError && <p className="text-red-400 text-xs">{keyError}</p>}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
